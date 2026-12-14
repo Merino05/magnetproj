@@ -1,0 +1,6 @@
+{
+  "name": "ماهور — فروشگاه آنلاین دکوراسیون و اشیای دست‌ساز",
+  "description": "پلتفرم فروشگاهی مدرن با معماری ماژولار React و سازگاری کامل با Django REST Framework و احراز هویت SimpleJWT",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

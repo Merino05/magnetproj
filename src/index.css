@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   متغیرهای سراسری تم سایت (:root برای Light Mode و .dark برای Dark Mode)
+   تمام رنگ‌های پس‌زمینه، متن، خطوط و دکمه‌های کل سایت از این روت خوانده می‌شوند.
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
+  --theme-canvas: #f7f6f3;
+  --theme-surface: #ffffff;
+  --theme-surface-muted: #f1efe9;
+  --theme-surface-elevated: #ffffff;
+  --theme-header: rgba(247, 246, 243, 0.94);
+  --theme-footer: #efece6;
+
+  --theme-ink: #181715;
+  --theme-ink-secondary: #44403c;
+  --theme-ink-muted: #6b6661;
+
+  --theme-border: #e5e2dc;
+  --theme-border-strong: #c7c2b8;
+
+  --theme-accent: #9a4312;
+  --theme-accent-hover: #7c340c;
+  --theme-accent-soft: #f9efe7;
+
+  --theme-btn-bg: #181715;
+  --theme-btn-fg: #faf9f6;
+  --theme-btn-hover: #2e2c29;
+
+  --theme-input-bg: #ffffff;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --theme-canvas: #111110;
+  --theme-surface: #1a1917;
+  --theme-surface-muted: #23211e;
+  --theme-surface-elevated: #262421;
+  --theme-header: rgba(17, 17, 16, 0.92);
+  --theme-footer: #151412;
+
+  --theme-ink: #f5f3ee;
+  --theme-ink-secondary: #d6d1c9;
+  --theme-ink-muted: #a39d94;
+
+  --theme-border: #2e2c28;
+  --theme-border-strong: #47433d;
+
+  --theme-accent: #e59a54;
+  --theme-accent-hover: #f0ad6e;
+  --theme-accent-soft: #2b2118;
+
+  --theme-btn-bg: #f5f3ee;
+  --theme-btn-fg: #141311;
+  --theme-btn-hover: #e2ddd5;
+
+  --theme-input-bg: #141311;
+}
+
+@theme inline {
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--theme-canvas);
+  --color-surface: var(--theme-surface);
+  --color-surface-muted: var(--theme-surface-muted);
+  --color-surface-elevated: var(--theme-surface-elevated);
+  --color-header: var(--theme-header);
+  --color-footer: var(--theme-footer);
+
+  --color-ink: var(--theme-ink);
+  --color-ink-secondary: var(--theme-ink-secondary);
+  --color-ink-muted: var(--theme-ink-muted);
+
+  --color-line: var(--theme-border);
+  --color-line-strong: var(--theme-border-strong);
+
+  --color-accent: var(--theme-accent);
+  --color-accent-hover: var(--theme-accent-hover);
+  --color-accent-soft: var(--theme-accent-soft);
+
+  --color-btn: var(--theme-btn-bg);
+  --color-btn-fg: var(--theme-btn-fg);
+  --color-btn-hover: var(--theme-btn-hover);
+
+  --color-input: var(--theme-input-bg);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    direction: rtl;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--theme-canvas);
+    color: var(--theme-ink);
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
