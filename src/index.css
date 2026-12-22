@@ -3,11 +3,45 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ==========================================================================
+   تعریف فونت اختصاصی SnappWeb 2.0 (مسیر: src/assets/fonts/)
+   ========================================================================== */
+@font-face {
+  font-family: "SnappWeb";
+  src: url("./assets/fonts/SnappWeb2.0-Light.woff") format("woff");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SnappWeb";
+  src: url("./assets/fonts/SnappWeb2.0-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SnappWeb";
+  src: url("./assets/fonts/SnappWeb2.0-Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Mahoor";
+  src: url("./assets/fonts/Mahoor[CNTR,wght].woff2") format("woff");
+  
+}
+
+/* ==========================================================================
    متغیرهای سراسری تم سایت (:root برای Light Mode و .dark برای Dark Mode)
    تمام رنگ‌های پس‌زمینه، متن، خطوط و دکمه‌های کل سایت از این روت خوانده می‌شوند.
    ========================================================================== */
 :root {
   color-scheme: light;
+
+  --theme-font-sans: "Mahoor", "Vazirmatn", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
   --theme-canvas: #f7f6f3;
   --theme-surface: #ffffff;
@@ -16,7 +50,7 @@
   --theme-header: rgba(247, 246, 243, 0.94);
   --theme-footer: #efece6;
 
-  --theme-ink: #181715;
+  --theme-ink: #161518;
   --theme-ink-secondary: #44403c;
   --theme-ink-muted: #6b6661;
 
@@ -27,7 +61,7 @@
   --theme-accent-hover: #7c340c;
   --theme-accent-soft: #f9efe7;
 
-  --theme-btn-bg: #181715;
+  --theme-btn-bg: #9a4312;
   --theme-btn-fg: #faf9f6;
   --theme-btn-hover: #2e2c29;
 
@@ -63,7 +97,7 @@
 }
 
 @theme inline {
-  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: var(--theme-font-sans);
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-canvas: var(--theme-canvas);
@@ -94,6 +128,7 @@
 @layer base {
   html {
     font-family: var(--font-sans);
+    font-synthesis-weight: none;
     direction: rtl;
     scroll-behavior: smooth;
   }

@@ -111,7 +111,7 @@ export function Header() {
         </a>
 
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:gap-8 lg:px-8">
-          <div className="flex items-center gap-3 shrink-0">
+          <div className=" flex items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -192,7 +192,7 @@ export function Header() {
               aria-label={isDark ? 'تغییر به حالت روشن' : 'تغییر به حالت تاریک'}
               aria-pressed={isDark}
               title={isDark ? 'حالت روشن' : 'حالت تاریک'}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-ink-secondary transition-colors hover:bg-surface-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-ink"
+              className="rounded-xl inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-ink-secondary transition-colors hover:bg-surface-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-ink"
             >
               {isDark ? (
                 <Sun className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -206,7 +206,7 @@ export function Header() {
               onClick={() => setSearchOpen((prev) => !prev)}
               aria-expanded={searchOpen}
               aria-label={staticUiLabels.searchLabel}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-ink-secondary transition-colors hover:bg-surface-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-ink"
+              className="rounded-xl inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-ink-secondary transition-colors hover:bg-surface-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-ink"
             >
               <Search className="h-[18px] w-[18px]" aria-hidden="true" />
             </button>
@@ -232,7 +232,7 @@ export function Header() {
               type="button"
               onClick={openDrawer}
               aria-label={`${staticUiLabels.openCartLabel} (${toPersianDigits(itemCount)})`}
-              className="inline-flex min-h-[44px] items-center gap-2 bg-btn px-3.5 py-2 text-xs font-medium text-btn-fg transition-colors hover:bg-btn-hover whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:px-4"
+              className="rounded-xl inline-flex min-h-[44px] items-center gap-2 bg-btn px-3.5 py-2 text-xs font-medium text-btn-fg transition-colors hover:bg-btn-hover whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:px-4"
             >
               <ShoppingBag className="h-4 w-4" aria-hidden="true" />
               <span className="hidden sm:inline">{staticUiLabels.cartTitle}</span>
@@ -269,7 +269,7 @@ export function Header() {
                 />
                 <button
                   type="submit"
-                  className="min-h-[40px] shrink-0 bg-btn px-4 py-1.5 text-xs font-medium text-btn-fg transition-colors hover:bg-btn-hover whitespace-nowrap"
+                  className="rounded-xl min-h-[40px] shrink-0 bg-btn px-4 py-1.5 text-xs font-medium text-btn-fg transition-colors hover:bg-btn-hover whitespace-nowrap"
                 >
                   جستجو
                 </button>
