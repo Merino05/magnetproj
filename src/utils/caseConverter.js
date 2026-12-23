@@ -56,7 +56,7 @@ export function adaptPaginatedResponse(payload, itemAdapter = snakeToCamel) {
     : Array.isArray(normalized.items)
       ? normalized.items
       : [];
-
+  
   return {
     count: typeof normalized.count === 'number' ? normalized.count : rawResults.length,
     next: normalized.next || null,
@@ -102,7 +102,7 @@ export function adaptProduct(raw) {
     compareAtPrice && compareAtPrice > price
       ? Math.round(((compareAtPrice - price) / compareAtPrice) * 100)
       : Number(item.discountPercent ?? 0);
-
+  
   return {
     id: item.id,
     slug: item.slug || String(item.id || ''),
@@ -161,6 +161,12 @@ export function adaptBlogPost(raw) {
 
 export function adaptBanner(raw) {
   const item = snakeToCamel(raw || {});
+const rawGallery = Array.isArray(item.galleryImages)
+    ? item.galleryImages
+   : Array.isArray(item.marqueeImages)
+     ? item.marqueeImages
+     : [];
+
   return {
     id: item.id,
     title: item.title || '',
@@ -170,6 +176,11 @@ export function adaptBanner(raw) {
     ctaUrl: item.ctaUrl || '/products',
     imageUrl: resolveMediaUrl(item.imageUrl || item.image || ''),
     mobileImageUrl: resolveMediaUrl(item.mobileImageUrl || item.imageUrl || item.image || ''),
+    galleryImages: rawGallery
+      .map((img) =>
+        resolveMediaUrl(typeof img === 'string' ? img : img?.imageUrl || img?.image || img?.url || '')
+      )
+     .filter(Boolean),
     position: item.position || 'hero',
     isActive: item.isActive ?? true,
     order: Number(item.order ?? 0),

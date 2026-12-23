@@ -1,7 +1,6 @@
 /**
  * بنرهای داینامیک فروشگاه کفش گام
  */
-
 export const mockBanners = {
   count: 2,
   next: null,
@@ -17,6 +16,14 @@ export const mockBanners = {
       cta_url: '/products',
       image_url: '/src/assets/images/hero_footwear_editorial_1797235968336.jpg',
       mobile_image_url: '/src/assets/images/hero_footwear_editorial_1797235968336.jpg',
+      gallery_images: [
+        '/src/assets/images/hero_footwear_editorial_1797235968336.jpg',
+        '/src/assets/images/shoe_leather_sneaker_1797235968421.jpg',
+        '/src/assets/images/shoe_chelsea_boot_1797235968751.jpg',
+        '/src/assets/images/shoe_penny_loafer_1797235968875.jpg',
+        '/src/assets/images/shoe_runner_performance_1797235969097.jpg',
+        '/src/assets/images/blog_shoe_craftsmanship_1797235971014.jpg',
+      ],
       position: 'hero',
       is_active: true,
       order: 1,
